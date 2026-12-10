@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { gsap, ScrollTrigger } from '../lib/gsapSetup';
 import thankYouBg from '../assets/thankyou background.webp';
+import paintingGif from '../assets/painting-hand-brush-loop.gif';
 
 /**
  * Phase 6: Thank You Arch Section
@@ -90,13 +91,38 @@ export default function ThankYouSection({
           style={{ marginLeft: 'calc(-8.2% - 5px)' }}
         />
 
-        {/* Staggered Thank You Typography inside the Arch */}
-        <div className="pointer-events-none absolute top-[22%] bottom-[7%] inset-x-0 mx-auto z-10 w-[82%] flex flex-col items-center justify-center text-center px-3">
-          <span
+        {/* Staggered Thank You Illustration & Typography inside the Arch */}
+        <div className="pointer-events-none absolute top-[17%] bottom-[7%] inset-x-0 mx-auto z-10 w-[82%] flex flex-col items-center justify-center text-center px-3">
+          <div
             ref={(el) => {
               itemRefs.current[0] = el;
             }}
-            className="gpu-layer text-[11.5px] uppercase tracking-[0.28em] text-[#8B4D3B]/90"
+            className="gpu-layer relative mb-2.5 flex flex-col items-center justify-center"
+          >
+            <img
+              src={paintingGif}
+              alt="Artisan painting Lord Ganesha"
+              loading="eager"
+              decoding="sync"
+              draggable={false}
+              className="relative z-10 h-[112px] w-[112px] object-contain select-none drop-shadow-[0_6px_12px_rgba(52,24,10,0.16)]"
+            />
+            {/* Soft ground contact shadow beneath the GIF */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none -mt-2 h-[12px] w-[96px] rounded-full blur-[4px]"
+              style={{
+                background:
+                  'radial-gradient(ellipse at center, rgba(64, 34, 16, 0.34) 0%, rgba(64, 34, 16, 0.14) 55%, transparent 100%)',
+              }}
+            />
+          </div>
+
+          <span
+            ref={(el) => {
+              itemRefs.current[1] = el;
+            }}
+            className="gpu-layer text-[11px] uppercase tracking-[0.28em] text-[#8B4D3B]/90"
             style={{ fontFamily: "'Cinzel', Georgia, serif" }}
           >
             With Love &amp; Gratitude
@@ -104,9 +130,9 @@ export default function ThankYouSection({
 
           <h2
             ref={(el) => {
-              itemRefs.current[1] = el;
+              itemRefs.current[2] = el;
             }}
-            className="gpu-layer mt-2.5 text-[54px] leading-none font-normal text-[#5C261B]"
+            className="gpu-layer mt-1.5 text-[48px] leading-none font-normal text-[#5C261B]"
             style={{ fontFamily: "'Great Vibes', cursive" }}
           >
             Thank You
@@ -114,33 +140,33 @@ export default function ThankYouSection({
 
           <div
             ref={(el) => {
-              itemRefs.current[2] = el;
+              itemRefs.current[3] = el;
             }}
-            className="gpu-layer my-4 h-[1px] w-20 bg-gradient-to-r from-transparent via-[#A66A38]/70 to-transparent"
+            className="gpu-layer my-3 h-[1px] w-20 bg-gradient-to-r from-transparent via-[#A66A38]/70 to-transparent"
           />
 
           <p
             ref={(el) => {
-              itemRefs.current[3] = el;
+              itemRefs.current[4] = el;
             }}
-            className="gpu-layer text-[15.5px] leading-relaxed text-[#6E3B2B]/90 max-w-[270px]"
+            className="gpu-layer text-[14.5px] leading-relaxed text-[#6E3B2B]/90 max-w-[265px]"
           >
             {message}
           </p>
 
           <div
             ref={(el) => {
-              itemRefs.current[4] = el;
+              itemRefs.current[5] = el;
             }}
-            className="gpu-layer mt-6 flex flex-col items-center"
+            className="gpu-layer mt-4 flex flex-col items-center"
           >
             <p
-              className="text-[20px] font-semibold uppercase tracking-[0.16em] text-[#5C261B]"
+              className="text-[19px] font-semibold uppercase tracking-[0.16em] text-[#5C261B]"
               style={{ fontFamily: "'Cinzel', Georgia, serif" }}
             >
               {groomName}{' '}
               <span
-                className="normal-case font-normal text-[28px] text-[#A66A38] mx-1 align-middle"
+                className="normal-case font-normal text-[26px] text-[#A66A38] mx-1 align-middle"
                 style={{ fontFamily: "'Great Vibes', cursive" }}
               >
                 &amp;
@@ -149,7 +175,7 @@ export default function ThankYouSection({
             </p>
 
             <span
-              className="mt-2.5 text-[12px] uppercase tracking-[0.26em] text-[#9A6338]"
+              className="mt-2 text-[11.5px] uppercase tracking-[0.26em] text-[#9A6338]"
               style={{ fontFamily: "'Cinzel', Georgia, serif" }}
             >
               {closingNote}
